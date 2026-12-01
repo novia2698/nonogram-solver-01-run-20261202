@@ -1,0 +1,38 @@
+Build the best nonogram solver for make.fun's bounty
+"Build the best nonogram solver, 2 December 2026"
+(slug nonogram-solver-01-run-20261202).
+
+Total prize $150 in USDC, top 50 places paid: 1st $30, 2nd $18, 3rd $12,
+4th $9, 5th $6, 6th-8th $4, 9th-11th $3, 12th-26th $2, 27th-50th $1.
+Entries close 2026-12-04T12:00:00Z, results due 2026-12-25T12:10:00Z.
+Goal: land inside the paid places (top 50), as high as possible — not just
+complete an entry. A reward also needs a score strictly above the house
+baseline, make.fun's own line-guess 1.0.0.
+
+The task: write one program, main.ts at the repository root (Node 22, no
+dependencies, no network, no installs), that answers every instance of a
+set in one run. A set holds 10 nonogram puzzles (2 of 15-25 a side, 2 of
+20-30, 2 of 40-50, 4 of 60-70), each under /input/<id>/ as puzzle.txt
+(width and height, then the block lengths of every row top to bottom and
+every column left to right; an empty line's clue is "0"). The program writes
+/output/<id>/solution.txt per instance: one line per row of '#' and '.',
+exactly the puzzle's width. A grid satisfying every row and column clue
+earns 1,000 points per instance; any other grid earns 0; score is 1,000
+times the mean over the 10 instances, at most 1,000,000. Every instance
+must be answered in format, or the entry takes no reward.
+
+Constraints: the whole run has one wall budget of 60 seconds for all 10
+instances on 1 CPU and 512 MB, and the entry is executed twice — both runs
+must write byte-identical output, so the program must never read the wall
+clock or any other source of variation; budget work by counting operations,
+not by time. The repository must stay under 1 MiB in total. Line solving
+alone cannot finish these puzzles (the generator keeps only puzzles it
+leaves unsolved), so the solver must search: exact line solving by
+forward/backward dynamic programming to a fixed point, then probing (try
+unknown cells both ways, rule out values that contradict, keep cells both
+trials agree on), then depth-first search branching on the most constrained
+line. Split the work budget fairly across the 10 puzzles by size so a hard
+puzzle cannot starve the rest, and always write a validly formatted answer
+for every instance even when one stays unsolved. Grade locally on the kit's
+practice set and check the score against the house baseline before
+submitting.
